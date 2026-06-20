@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  This config allows HTTP (cleartext) traffic to ALL domains.
+  This is intentional for the HTTP Browser app which needs
+  to access HTTP IP addresses and local network devices.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <!-- Trust system CAs -->
+            <certificates src="system"/>
+            <!-- Trust user-installed CAs (for self-signed certs) -->
+            <certificates src="user"/>
+        </trust-anchors>
+    </base-config>
+    <!-- Explicitly allow all domains including local IPs -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">*</domain>
+    </domain-config>
+</network-security-config>
